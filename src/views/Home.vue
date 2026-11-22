@@ -101,8 +101,11 @@
           <p class="section-subtitle">Tailored learning paths for every age group and skill level.</p>
         </div>
 
-        <div class="courses-grid">
-          <div class="course-card" v-for="(course, i) in courses" :key="i">
+        <div class="courses-marquee-outer"
+             @mouseenter="pauseCourses = true"
+             @mouseleave="pauseCourses = false">
+        <div class="courses-marquee-track" :class="{ paused: pauseCourses }">
+          <div class="course-card" v-for="(course, i) in [...courses, ...courses, ...courses, ...courses]" :key="'c-' + i">
             <div class="course-image-wrap">
               <img :src="course.image" :alt="course.title" class="course-img" loading="lazy" />
               <div class="course-badge-overlay">{{ course.level }}</div>
@@ -118,6 +121,7 @@
               </ul>
             </div>
           </div>
+        </div>
         </div>
 
         <div class="courses-cta">
@@ -342,6 +346,7 @@ export default {
 
     const pauseMarquee = ref(false)
     const pauseNews    = ref(false)
+    const pauseCourses = ref(false)
 
     // News & Events — Row 1 (5 cards)
     const homeEvents = ref([
@@ -359,7 +364,7 @@ export default {
         date: { month: '2026' },
         type: 'Teamwork',
         color: '#4CAF50',
-        image: 'https://ik.imagekit.io/u3wbiya66/News%26Events/NE1.jpeg'
+        image: 'https://ik.imagekit.io/u3wbiya66/News&Events/NE1.jpeg'
       },
       {
         title: 'Staff Wellness & Medical Screening',
@@ -367,7 +372,7 @@ export default {
         date: { month: '2026' },
         type: 'Staff Wellness',
         color: '#2196F3',
-        image: 'https://ik.imagekit.io/u3wbiya66/News%26Events/NE2.jpeg'
+        image: 'https://ik.imagekit.io/u3wbiya66/News&Events/NE2.jpeg'
       },
       {
         title: 'Cambrians Fit to Fight',
@@ -375,7 +380,7 @@ export default {
         date: { month: '2025' },
         type: 'Power of Unity',
         color: '#FF9800',
-        image: 'https://ik.imagekit.io/u3wbiya66/News%26Events/NE3.jpeg'
+        image: 'https://ik.imagekit.io/u3wbiya66/News&Events/NE3.jpeg'
       },
       {
         title: "International Women's Day 2026",
@@ -391,11 +396,11 @@ export default {
     const homeEventsB = ref([
       {
         title: 'Religious Programme 2025',
-        description: 'Kandy Pooja, Kiribath Dana & Ashtapana Pooja — Anuradhapura.',
+        description: 'කංචුක පූජාව, කිරිපිඬු දානය හා අෂ්ඨපාන පූජාව',
         date: { month: '2025' },
         type: 'Religious Programme',
         color: '#F44336',
-        image: 'https://ik.imagekit.io/u3wbiya66/News%26Events/NE5.jpeg'
+        image: 'https://ik.imagekit.io/u3wbiya66/News&Events/NE5.jpeg'
       },
       {
         title: "International Women's Day 2026",
@@ -427,13 +432,13 @@ export default {
         date: { month: '2026' },
         type: 'Teamwork',
         color: '#4CAF50',
-        image: 'https://ik.imagekit.io/u3wbiya66/News%26Events/NE1.jpeg'
+        image: 'https://ik.imagekit.io/u3wbiya66/News&Events/NE1.jpeg'
       }
     ])
 
     // GIF background needs no play logic
 
-    return { mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews }
+    return { mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses }
   }
 }
 </script>
@@ -787,6 +792,35 @@ export default {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.75rem;
   margin-bottom: 3rem;
+}
+
+/* ── Courses marquee ── */
+.courses-marquee-outer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 14px 0 24px;
+  margin-bottom: 1.5rem;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.courses-marquee-track {
+  display: flex;
+  gap: 1.75rem;
+  width: max-content;
+  animation: courses-scroll-left 40s linear infinite;
+}
+.courses-marquee-track.paused { animation-play-state: paused; }
+.courses-marquee-track .course-card {
+  flex-shrink: 0;
+  width: 320px;
+}
+@keyframes courses-scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  .courses-marquee-track .course-card { width: 270px; }
 }
 
 .course-card {
