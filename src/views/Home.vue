@@ -3,18 +3,39 @@
 
     <!-- ══ HERO SECTION ══ -->
     <section class="hero-section">
-      <!-- Video Background -->
+      <!-- Hero Slideshow Background -->
       <div class="video-bg">
-        <img
-          class="hero-gif"
-          src="https://ik.imagekit.io/kp5tixhur/ccit-video/CCIT%20Students_%20Animated%20Tech%20Journey.gif?updatedAt=1795169218442"
-          alt=""
-          aria-hidden="true"
-          fetchpriority="high"
-        />
+        <picture
+          v-for="(img, i) in heroImages"
+          :key="'hero-' + i"
+          class="hero-slide"
+          :class="{ active: i === currentSlide }"
+        >
+          <source v-if="img.mobile" media="(max-width: 600px)" :srcset="img.mobile" />
+          <source v-if="img.tablet" media="(max-width: 1024px)" :srcset="img.tablet" />
+          <img
+            class="hero-gif"
+            :src="img.desktop"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            :fetchpriority="i === 0 ? 'high' : 'auto'"
+          />
+        </picture>
         <div class="video-overlay"></div>
-      </div>
 
+        <!-- Slide dots -->
+        <div class="hero-dots">
+          <button
+            v-for="(img, i) in heroImages"
+            :key="'dot-' + i"
+            class="hero-dot"
+            :class="{ active: i === currentSlide }"
+            :aria-label="'Go to slide ' + (i + 1)"
+            @click="goToSlide(i)"
+          ></button>
+        </div>
+      </div>
       <!-- Decorative orbs -->
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
@@ -258,7 +279,7 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import StatsbannerPage from "./Statsbanner.vue"
 
 export default {
@@ -269,6 +290,47 @@ export default {
     const whatsapp = '+94705205666'
     const email = 'email.ccit@gmail.com'
     //const videoBg = ref(null)
+
+    // Hero slideshow
+    // desktop is required. tablet / mobile are optional (falls back to desktop)
+    const heroImages = ref([
+      {
+        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_s%20Bright%20Future%20in%20Technology-1.png',
+        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_s%20Bright%20Future%20in%20Technology-1.png?tr=w-1024',
+        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_s%20Bright%20Future%20in%20Technology-1.png?tr=w-640'
+      },
+      {
+        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_%20Building%20Bright%20Futures%20with%20Technology-2.png',          
+        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_%20Building%20Bright%20Futures%20with%20Technology-2.png?tr=w-1024',
+        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_%20Building%20Bright%20Futures%20with%20Technology-2.png?tr=w-640'
+      },
+      {
+        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT%20Kids%20Technology%20Learning%20Collage-3.png',        
+        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT%20Kids%20Technology%20Learning%20Collage-3.png?tr=w-1024',
+        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT%20Kids%20Technology%20Learning%20Collage-3.png?tr=w-640'
+      }
+    ])
+    const currentSlide = ref(0)
+    let slideTimer = null
+
+    const startSlideshow = () => {
+      stopSlideshow()
+      slideTimer = setInterval(() => {
+        currentSlide.value = (currentSlide.value + 1) % heroImages.value.length
+      }, 5000) // change every 5 seconds
+    }
+    const stopSlideshow = () => {
+      if (slideTimer) clearInterval(slideTimer)
+    }
+    const goToSlide = (i) => {
+      currentSlide.value = i
+      startSlideshow() // restart timer after manual click
+    }
+
+    onMounted(() => {
+      startSlideshow()
+    })
+    onBeforeUnmount(stopSlideshow)
 
     const heroStats = ref([
       { value: '500+', label: 'Students Trained' },
@@ -438,7 +500,7 @@ export default {
 
     // GIF background needs no play logic
 
-    return { mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses }
+    return { heroImages, currentSlide, goToSlide, mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses }
   }
 }
 </script>
@@ -448,6 +510,7 @@ export default {
 .hero-section {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh; /* avoids the mobile address-bar jump */
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -459,10 +522,87 @@ export default {
   inset: 0;
   z-index: 1;
 }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.2s ease-in-out, transform 6s ease-out;
+  will-change: opacity, transform;
+}
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1.06); /* subtle slow zoom */
+}
 .video-bg .hero-gif {
   width: 100%; height: 100%;
-  object-fit: cover; object-position: center;
+  object-fit: cover;
+  object-position: center;
   display: block;
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .video-bg .hero-gif { object-position: center 30%; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .video-bg .hero-gif { object-position: center top; }
+  .hero-slide.active { transform: scale(1.03); } /* lighter zoom on phones */
+
+  /* stronger overlay so text stays readable on small screens */
+  .video-overlay { background: rgba(0,0,0,0.6); }
+
+  /* move dots to the center, above the scroll indicator */
+  .hero-dots {
+    right: auto;
+    left: 50%;
+    bottom: 5.5rem;
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Very large screens ── */
+@media (min-width: 1920px) {
+  .video-bg .hero-gif { object-position: center 40%; }
+}
+
+/* ── Landscape phones (short screens) ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-dots { bottom: 1rem; }
+  .scroll-indicator { display: none; }
+}
+
+/* ── Respect reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: opacity 0.6s ease; transform: none !important; }
+}
+
+/* Slide dots */
+.hero-dots {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+}
+.hero-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.hero-dot.active {
+  width: 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FF5F15, #FBB700);
 }
 .video-overlay {
   position: absolute;
