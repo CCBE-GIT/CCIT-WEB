@@ -295,19 +295,19 @@ export default {
     // desktop is required. tablet / mobile are optional (falls back to desktop)
     const heroImages = ref([
       {
-        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_s%20Bright%20Future%20in%20Technology-1.png',
-        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_s%20Bright%20Future%20in%20Technology-1.png?tr=w-1024',
-        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_s%20Bright%20Future%20in%20Technology-1.png?tr=w-640'
+        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg?updatedAt=1772534970454',
+        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg?updatedAt=1772534970454?tr=w-1024',
+        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg?updatedAt=1772534970454?tr=w-640'
       },
       {
-        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_%20Building%20Bright%20Futures%20with%20Technology-2.png',          
-        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_%20Building%20Bright%20Futures%20with%20Technology-2.png?tr=w-1024',
-        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT_%20Building%20Bright%20Futures%20with%20Technology-2.png?tr=w-640'
+        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg',          
+        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg?tr=w-1024',
+        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg?tr=w-640'
       },
       {
-        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT%20Kids%20Technology%20Learning%20Collage-3.png',        
-        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT%20Kids%20Technology%20Learning%20Collage-3.png?tr=w-1024',
-        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/CCIT%20Kids%20Technology%20Learning%20Collage-3.png?tr=w-640'
+        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg',        
+        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg?tr=w-1024',
+        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg?tr=w-640'
       }
     ])
     const currentSlide = ref(0)
