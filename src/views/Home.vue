@@ -5,23 +5,24 @@
     <section class="hero-section">
       <!-- Hero Slideshow Background -->
       <div class="video-bg">
-        <picture
+        <div
           v-for="(img, i) in heroImages"
           :key="'hero-' + i"
           class="hero-slide"
           :class="{ active: i === currentSlide }"
         >
-          <source v-if="img.mobile" media="(max-width: 600px)" :srcset="img.mobile" />
-          <source v-if="img.tablet" media="(max-width: 1024px)" :srcset="img.tablet" />
           <img
             class="hero-gif"
-            :src="img.desktop"
+            :src="ikUrl(img.src, 1920)"
+            :srcset="buildSrcset(img.src)"
+            sizes="100vw"
             alt=""
             aria-hidden="true"
             decoding="async"
+            :loading="i === 0 ? 'eager' : 'lazy'"
             :fetchpriority="i === 0 ? 'high' : 'auto'"
           />
-        </picture>
+        </div>
         <div class="video-overlay"></div>
 
         <!-- Slide dots -->
@@ -291,24 +292,22 @@ export default {
     const email = 'email.ccit@gmail.com'
     //const videoBg = ref(null)
 
-    // Hero slideshow
-    // desktop is required. tablet / mobile are optional (falls back to desktop)
+    // Hero slideshow — one base URL per image; the browser picks the right
+    // width from srcset for any screen size / pixel density.
+    const HERO_WIDTHS = [480, 768, 1024, 1366, 1600, 1920, 2560]
+
+    // Appends ImageKit transforms safely (handles URLs that already have ?updatedAt=...)
+    const ikUrl = (url, w) =>
+      `${url}${url.includes('?') ? '&' : '?'}tr=w-${w},q-80,f-auto`
+
+    const buildSrcset = (url) =>
+      HERO_WIDTHS.map(w => `${ikUrl(url, w)} ${w}w`).join(', ')
+
     const heroImages = ref([
-      {
-        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg?updatedAt=1772534970454',
-        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg?updatedAt=1772534970454?tr=w-1024',
-        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg?updatedAt=1772534970454?tr=w-640'
-      },
-      {
-        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg',          
-        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg?tr=w-1024',
-        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg?tr=w-640'
-      },
-      {
-        desktop: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg',        
-        tablet:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg?tr=w-1024',
-        mobile:  'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg?tr=w-640'
-      }
+      { src: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/8.jpeg' },
+      { src: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/6.jpeg' },
+      { src: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/4.jpeg' },
+      { src: 'https://ik.imagekit.io/kp5tixhur/ccit-web/ccit-student/9.jpeg' }
     ])
     const currentSlide = ref(0)
     let slideTimer = null
@@ -500,7 +499,7 @@ export default {
 
     // GIF background needs no play logic
 
-    return { heroImages, currentSlide, goToSlide, mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses }
+    return { heroImages, ikUrl, buildSrcset, currentSlide, goToSlide, mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses }
   }
 }
 </script>
