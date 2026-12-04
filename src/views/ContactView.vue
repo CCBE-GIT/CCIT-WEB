@@ -230,21 +230,14 @@
       <div class="container">
         <h2 class="section-title text-center mb-5">Find <span class="highlight">Our College</span></h2>
         <div class="map-container card-theme overflow-hidden">
-          <!-- In a real application, you would embed Google Maps here -->
-          <div class="map-placeholder text-center py-5">
-            <i class="fas fa-map-marked-alt fa-4x mb-3"></i>
-            <h3>Location Map</h3>
-            <p class="mb-0">{{ address }}</p>
-            <div class="mt-4">
-              <a 
-                href="https://www.google.com/maps/place/Cambridge+College+of+Information+Technology+(Pvt)+Ltd/@6.2344923,80.0519568,17z/data=!3m1!4b1!4m6!3m5!1s0x3ae18115f8c652d9:0x786c763eacf34d9c!8m2!3d6.234487!4d80.0545317!16s%2Fg%2F11l6twft7_?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D" 
-                target="_blank"
-                class="btn-primary-custom"
-              >
-                <i class="fas fa-map-marker-alt"></i> Open in Google Maps
-              </a>
-            </div>
-          </div>
+          <iframe
+            src="https://maps.google.com/maps?q=Cambridge+College+of+Information+Technology+(Pvt)+Ltd,+Ambalangoda&ll=6.234487,80.0545317&z=17&output=embed"
+            title="Cambridge College of Information Technology location"
+            style="border:0; width:100%; height:100%; display:block;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
       </div>
     </section>
