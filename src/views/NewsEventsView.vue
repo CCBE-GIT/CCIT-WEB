@@ -275,6 +275,22 @@ export default {
 
     // Data - Updated with images and simplified structure
     const upcomingEvents = ref([
+          {
+        id: 8,
+        title: "🌿 Husma Fruit Plant Dansal 2026",
+        description: 'The Husma Project 2026',
+        date: { day: '', month: '2026' },
+        type: 'Teamwork',
+        color: '#4CAF50',
+        image: 'https://ik.imagekit.io/kp5tixhur/Husma%20Project%202026/3.jpeg',
+        fullDescription: "CCBE & CCIT are proud to distribute 6,000 medicinal plants free of charge across our branches for the third consecutive year. Through this initiative, we aim to inspire communities to protect nature, promote sustainability, and contribute to a greener Sri Lanka. Together, let's plant today for a healthier tomorrow.",
+        // details: {
+        //   time: '3:00 PM - 6:00 PM',
+        //   location: 'CCIT Auditorium',
+        //   seats: 200
+        // },
+        showRegistration: true
+      },
       {
         id: 7,
         title: "INTERNATIONAL WOMEN'S DAY 2026",

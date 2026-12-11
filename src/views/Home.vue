@@ -411,6 +411,14 @@ export default {
 
     // News & Events — Row 1 (5 cards)
     const homeEvents = ref([
+        {
+        title: "🌿 Husma Fruit Plant Dansal 2026",
+        description: "The Husma Project 2026",
+        date: { month: '2026' },
+        type: "Teamwork",
+        color: '#4CAF50',
+        image: 'https://ik.imagekit.io/kp5tixhur/Husma%20Project%202026/3.jpeg'
+      },
       {
         title: "International Women's Day 2026",
         description: "Celebrated at CCIT, honoring the strength and achievements of women everywhere.",
