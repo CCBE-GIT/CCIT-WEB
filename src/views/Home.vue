@@ -216,6 +216,38 @@
       </div>
     </section>
 
+    <!-- ══ AWARDS & RECOGNITIONS ══ -->
+    <section class="awards-section">
+      <div class="section-header container">
+        <p class="section-overline">Our Achievements</p>
+        <h2 class="section-title">Awards &amp; <span class="text-grad">Recognitions</span></h2>
+        <p class="section-subtitle">Milestones that reflect our commitment to excellence in IT education.</p>
+      </div>
+
+      <div class="awards-marquee-outer"
+           @mouseenter="pauseAwards = true"
+           @mouseleave="pauseAwards = false">
+        <div class="awards-marquee-track" :class="{ paused: pauseAwards }">
+          <div
+            class="award-card"
+            v-for="(aw, i) in [...awards, ...awards, ...awards, ...awards]"
+            :key="'aw-' + i"
+          >
+            <div class="award-img-wrap">
+              <img :src="aw.image" :alt="aw.title" class="award-img" loading="lazy" />
+              <span class="award-trophy"><i class="fas fa-trophy"></i></span>
+              <span class="award-year-badge">{{ aw.year }}</span>
+            </div>
+            <div class="award-body">
+              <p class="award-org"><i class="fas fa-award"></i> {{ aw.organization }}</p>
+              <h4 class="award-title">{{ aw.title }}</h4>
+              <p class="award-desc">{{ aw.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ══ TESTIMONIALS ══ -->
     <section class="testimonials-section">
       <div class="section-header container">
@@ -408,6 +440,39 @@ export default {
     const pauseMarquee = ref(false)
     const pauseNews    = ref(false)
     const pauseCourses = ref(false)
+    const pauseAwards  = ref(false)
+
+    // Awards & Recognitions
+    const awards = ref([
+      {
+        title: 'Best Practical IT School',
+        organization: 'Award Organization Name',
+        description: 'Recognized for delivering 100% practical ICT education to school students.',
+        year: '2026',
+        image: 'https://ik.imagekit.io/kp5tixhur/ccit-web/awards/1.jpeg'
+      },
+      {
+        title: 'Excellence in ICT Education',
+        organization: 'Award Organization Name',
+        description: 'Honoured for outstanding contribution to ICT learning across all branches.',
+        year: '2025',
+        image: 'https://ik.imagekit.io/kp5tixhur/ccit-web/awards/2.jpeg'
+      },
+      {
+        title: 'Innovation in Teaching',
+        organization: 'Award Organization Name',
+        description: 'Awarded for innovative, hands-on teaching methods for young learners.',
+        year: '2025',
+        image: 'https://ik.imagekit.io/kp5tixhur/ccit-web/awards/3.jpeg'
+      },
+      {
+        title: 'Community Service Recognition',
+        organization: 'Award Organization Name',
+        description: 'Recognized for supporting communities through CCIT social initiatives.',
+        year: '2024',
+        image: 'https://ik.imagekit.io/kp5tixhur/ccit-web/awards/4.jpeg'
+      }
+    ])
 
     // News & Events — Row 1 (5 cards)
     const homeEvents = ref([
@@ -507,7 +572,7 @@ export default {
 
     // GIF background needs no play logic
 
-    return { heroImages, ikUrl, buildSrcset, currentSlide, goToSlide, mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses }
+    return { heroImages, ikUrl, buildSrcset, currentSlide, goToSlide, mobile, whatsapp, email, heroStats, features, courses, parentTestimonials, pauseMarquee, homeEvents, homeEventsB, pauseNews, pauseCourses, pauseAwards, awards }
   }
 }
 </script>
@@ -1200,6 +1265,134 @@ export default {
 @media (max-width: 600px) {
   .news-card { width: 240px; }
   .news-card-img-wrap { height: 140px; }
+}
+
+/* ══ AWARDS & RECOGNITIONS ══ */
+.awards-section {
+  padding: 6rem 0 5rem;
+  background: linear-gradient(180deg, #fff7f0 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.awards-marquee-outer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 2.5rem;
+  padding: 14px 0 24px;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.awards-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: awards-scroll-left 40s linear infinite;
+}
+.awards-marquee-track.paused { animation-play-state: paused; }
+
+@keyframes awards-scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.award-card {
+  flex-shrink: 0;
+  width: 300px;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #f1e3d6;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+.award-card:hover {
+  box-shadow: 0 14px 40px rgba(251,183,0,0.22);
+  border-color: rgba(251,183,0,0.5);
+  transform: translateY(-6px);
+}
+
+.award-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+}
+.award-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.award-card:hover .award-img { transform: scale(1.06); }
+
+.award-trophy {
+  position: absolute;
+  top: 12px; left: 12px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF5F15, #FBB700);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px rgba(255,95,21,0.45);
+}
+.award-year-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  color: #FFCC00;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.award-body { padding: 1.1rem 1.25rem 1.35rem; }
+.award-org {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FF5F15;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.4rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.award-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 0.45rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.award-desc {
+  font-size: 0.8rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .award-card { width: 250px; }
+  .award-img-wrap { height: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awards-marquee-track { animation: none; }
 }
 
 /* ══ TESTIMONIALS ══ */
